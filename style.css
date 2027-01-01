@@ -361,3 +361,22 @@
 /* Keep the logo and navigation inside even the narrowest phone viewport. */
 @media(max-width:960px){.logo img{max-width:56vw!important}}
 @media(max-width:360px){.logo img{max-width:52vw!important}.nav{gap:8px}}
+
+/* Original desktop photo remains unchanged. On mobile remove only the old,
+   already-truncated letters baked into the image; print the complete slogan below. */
+.hero-photo-image{display:contents}
+@media(max-width:960px){
+  .hero-photo{aspect-ratio:auto;overflow:visible;background:#05080c}
+  .hero-photo-image{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:816/495}
+  .hero-photo .hero-photo-image img{inset:auto;top:0;left:-13.480392%;width:113.480392%;max-width:none;height:auto;object-fit:fill;object-position:top left}
+  .hero-photo:after{display:none}
+  .hero-photo .handwritten{position:relative;right:auto;bottom:auto;transform:none;width:max-content;max-width:calc(100% - 32px);margin:14px 18px 24px auto;text-align:right;font-size:clamp(17px,4.6vw,25px);line-height:1.3;overflow-wrap:normal}
+  .hero-photo .handwritten:after{height:2px;bottom:-6px;right:0;width:100%;transform:rotate(-3deg)}
+  .mobile-marker{display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 34px}
+  .mobile-marker .mobile-part-icon{width:32px;flex:none;border-radius:0}
+  /* These two icons share a small corner with the headline in the approved raster;
+     exclude that corner, without hiding any of the complete HTML headline. */
+  .mobile-step-art-3{clip-path:polygon(0 0,100% 0,100% 100%,48% 100%,48% 78%,0 78%)}
+  .mobile-step-art-4{clip-path:polygon(0 0,100% 0,100% 100%,36% 100%,36% 75%,0 75%)}
+  .mobile-section .mobile-start{font-size:13px;font-style:italic;text-align:center;margin:8px 0 0}
+}

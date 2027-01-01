@@ -92,3 +92,5 @@
   .client-report .viewer-btn{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
   .client-report .viewer-stage{padding-bottom:env(safe-area-inset-bottom)}
 }
+
+@media(max-width:960px){.client-report .card{scroll-margin-top:160px}}

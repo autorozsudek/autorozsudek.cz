@@ -326,3 +326,22 @@ label{display:flex!important}input,textarea,select{display:block!important;backg
   .photo-list,.media-files{grid-template-columns:repeat(3,minmax(0,1fr))}
   .status-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* Restore desktop labels and map explanation in the narrow layout. */
+.paint-map-mobile-title,.paint-map-mobile-note{display:none}
+@media(max-width:960px){
+  .sidebar .inspection-id{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:0 2px;border:0;line-height:1.3}
+  .sidebar .inspection-id strong{font-size:13px;margin:0;overflow-wrap:anywhere;min-width:0;text-align:right}
+  .section-heading{flex-wrap:wrap}
+  .section-heading .required,.section-heading .optional{display:block;font-size:10px;line-height:1.4;margin-left:41px;white-space:normal;overflow-wrap:anywhere}
+  .card{scroll-margin-top:160px}
+  .paint-map-mobile-title{display:block;font-size:16px;line-height:1.4;margin:0}
+  .paint-map-mobile-note{display:block;font-size:13px;line-height:1.5;color:var(--text);margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+  /* Move the raster title outside the graphic; preserve every original car marker's
+     coordinates after removing the 40px title strip from the 545px-high source. */
+  .paint-map-art{aspect-ratio:899.4564/505}
+  .paint-map-v2 .paint-map-art>img{top:-7.920792%;height:107.920792%}
+  .paint-map-v2-13{top:28.718317%}
+  .paint-map-v2-14{top:66.760396%}
+  .paint-map-v2-15{top:44.960396%}
+}
