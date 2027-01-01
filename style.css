@@ -374,6 +374,8 @@
   .hero-photo .handwritten:after{height:2px;bottom:-6px;right:0;width:100%;transform:rotate(-3deg)}
   .mobile-marker{display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 34px}
   .mobile-marker .mobile-part-icon{width:32px;flex:none;border-radius:0}
+  .mobile-card-list:not(.mobile-steps)>li:nth-child(5) .mobile-part-icon{clip-path:polygon(15% 0,100% 0,100% 100%,0 100%,0 45%,15% 45%)}
+  .mobile-steps>li:nth-child(2) .mobile-art{clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 89%)}
   /* These two icons share a small corner with the headline in the approved raster;
      exclude that corner, without hiding any of the complete HTML headline. */
   .mobile-step-art-3{clip-path:polygon(0 0,100% 0,100% 100%,48% 100%,48% 78%,0 78%)}
