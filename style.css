@@ -358,3 +358,6 @@
   .cta-row{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 }
 @media(max-width:360px){.hero h1{font-size:32px}.mobile-card-list>article{gap:9px;padding:12px}.mobile-art{width:64px;flex-basis:64px}.mobile-menu summary{padding:9px}}
+/* Keep the logo and navigation inside even the narrowest phone viewport. */
+@media(max-width:960px){.logo img{max-width:56vw!important}}
+@media(max-width:360px){.logo img{max-width:52vw!important}.nav{gap:8px}}

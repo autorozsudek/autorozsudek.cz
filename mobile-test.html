@@ -1,7 +1,25 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dočasný responzivní test</title><style>body{font:14px Arial;margin:12px;background:#d7dde4;color:#111}button,select{font:inherit;padding:8px}iframe{display:block;border:0;margin:12px auto;width:390px;height:740px;background:white}pre{white-space:pre-wrap}</style></head><body><label>Šířka <select id="width"><option>320</option><option selected>390</option><option>430</option><option>768</option><option>1280</option></select></label> <button data-url="/">Web</button> <button data-url="/kontrola/">Technik</button> <button data-url="/kontrola/report?preview=1&theme=dark">Černá</button> <button data-url="/kontrola/report?preview=1&theme=light">Bílá</button><iframe id="preview" title="Responzivní náhled" src="/"></iframe><pre id="result"></pre><script>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dočasný responzivní test</title><style>body{font:14px Arial;margin:12px;background:#d7dde4;color:#111}button,select{font:inherit;padding:8px}iframe{display:block;border:0;margin:12px auto;width:390px;height:740px;background:white}pre{white-space:pre-wrap}</style></head><body><label>Šířka <select id="width"><option>320</option><option selected>390</option><option>430</option><option>768</option><option>1280</option></select></label> <button data-url="/">Web</button> <button data-url="/kontrola/">Technik</button> <button data-url="/kontrola/report?preview=1&theme=dark">Černá</button> <button data-url="/kontrola/report?preview=1&theme=light">Bílá</button><iframe id="preview" title="Responzivní náhled" src="/"></iframe><pre id="result"></pre><script src="/kontrola/inspection-media.js?v=2"></script><script>
 const f=document.querySelector('iframe'),w=document.querySelector('select');
 const testState={meta:{id:'AR-MOBILE-TEST'},vehicle:{make:'Volkswagen',model:'Passat',year:'2022',vin:'WVWZZZ3CZNE000001',mileage:'142360'},order:{askingPrice:'489000',adUrl:'https://example.com/velmidlouhyodkaz'},sections:{body:{visual:{status:'VÝHRADA',note:'Oděrka a drobné poškození.'}}},paint:{},wheels:{LZ:{size:'215/55 R17',dot:'2524',tread:'5,4'}},final:{verdict:'DOPORUČUJEME S VÝHRADAMI',summary:'Testovací text, nikoli skutečná kontrola.'},investments:[]};
 function measure(){try{const d=f.contentDocument,v=f.contentWindow,el=d.documentElement;const bad=[...d.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),c=v.getComputedStyle(e);return r.width>0&&r.right>el.clientWidth+2&&c.position!=='absolute'&&!e.closest('.paint-map-art')&&!e.closest('.media-viewer')});const sample=d.querySelector('.paint-map-legend-row>span');document.querySelector('#result').textContent=JSON.stringify({width:el.clientWidth,scrollWidth:el.scrollWidth,cards:d.querySelectorAll('.card').length,inputs:d.querySelectorAll('input,textarea,select').length,legend:d.querySelectorAll('.paint-map-legend-row').length,legendFont:sample?v.getComputedStyle(sample).fontSize:null,overflows:bad.slice(0,8).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]),mobileMenu:d.querySelector('.mobile-section')?v.getComputedStyle(d.querySelector('.mobile-section')).display:null},null,2)}catch(e){document.querySelector('#result').textContent=String(e)}}
 w.onchange=()=>{f.style.width=w.value+'px';setTimeout(measure,300)};f.onload=()=>setTimeout(measure,500);
-document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>{if(b.dataset.url.includes('report'))sessionStorage.setItem('autorozsudek-report-preview-v1',JSON.stringify(testState));f.src=b.dataset.url});
+let fixture;
+async function fixtures(){
+ if(fixture)return fixture;
+ const canvas=document.createElement('canvas');canvas.width=960;canvas.height=600;const c=canvas.getContext('2d');
+ c.fillStyle='#19242c';c.fillRect(0,0,960,600);c.fillStyle='#e1262f';c.fillRect(80,80,800,440);c.fillStyle='white';c.font='bold 56px Arial';c.fillText('TEST – 960 × 600',160,310);
+ async function persist(file){const id='mobile-test-'+crypto.randomUUID();await storeOriginal(id,file);return {id,name:file.name,size:file.size,type:file.type}}
+ const image=await new Promise(r=>canvas.toBlob(r,'image/png'));
+ const files=[await persist(new File([image],'test-mobil.png',{type:'image/png'}))];
+ if(window.MediaRecorder&&canvas.captureStream){try{
+ const stream=canvas.captureStream(10),r=new MediaRecorder(stream,{mimeType:'video/webm'}),chunks=[];
+ const done=new Promise(resolve=>r.onstop=()=>resolve(new Blob(chunks,{type:'video/webm'})));
+ r.ondataavailable=e=>chunks.push(e.data);r.start();let i=0;
+ const draw=setInterval(()=>{c.fillStyle='#19242c';c.fillRect(0,0,960,600);c.fillStyle='white';c.fillText('TEST VIDEO '+(++i),160,310)},100);
+ await new Promise(resolve=>setTimeout(resolve,1300));clearInterval(draw);r.stop();const b=await done;stream.getTracks().forEach(x=>x.stop());
+ files.push(await persist(new File([b],'test-video.webm',{type:'video/webm'})));
+ }catch(e){console.warn(e)}}
+ fixture=files;return files;
+}
+document.querySelectorAll('[data-url]').forEach(b=>b.onclick=async()=>{if(b.dataset.url.includes('report')){testState.photos={names:await fixtures()};sessionStorage.setItem('autorozsudek-report-preview-v1',JSON.stringify(testState))}f.src=b.dataset.url});
 </script></body></html>
