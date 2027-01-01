@@ -85,3 +85,10 @@
   .client-report .viewer-stage:not(.native-size) img,.client-report .viewer-stage video{max-width:100%;max-height:100%}
 }
 @media(min-width:600px) and (max-width:960px){.client-report .card{padding:18px!important}}
+/* Fit all viewer controls even when a narrow browser reserves a scrollbar. */
+@media(max-width:960px){
+  .client-report .media-viewer{width:100%;max-width:100%}
+  .client-report .viewer-toolbar{width:100%;min-width:0;padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+  .client-report .viewer-btn{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
+  .client-report .viewer-stage{padding-bottom:env(safe-area-inset-bottom)}
+}
