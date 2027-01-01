@@ -61,3 +61,27 @@
 [data-report-theme="light"] .client-report .report-status.bad{background:#fce5e7;color:#9e1d26;border-color:#dd838c}
 [data-report-theme="light"] .client-report .file-preview-card{background:#fff;color:#313a45}
 [data-report-theme="light"] .client-report .file-preview-card.document-preview>b{color:#343b46;border-color:#aab3be}
+
+/* Read-only mobile report, in both existing themes. */
+@media(max-width:960px){
+  .client-report .topbar{gap:8px}
+  .client-report .logo{max-width:48vw;width:225px}
+  .client-report .theme-switch{gap:5px}
+  .client-report .theme-switch a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13px;padding:8px 10px}
+  .client-report .card{padding:13px!important;scroll-margin-top:135px}
+  .client-report .section-heading h2{font-size:19px}
+  .client-report .report-field-label{font-size:14px;line-height:1.4}
+  .client-report .report-value{font-size:16px;line-height:1.5;min-height:44px;padding:10px 11px}
+  .client-report .report-status{font-size:13px;line-height:1.35;min-height:40px}
+  .client-report .verdict-picker .report-status{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .client-report .paint-fields{grid-template-columns:minmax(0,1fr)}
+  .client-report .file-preview-card>span{font-size:12px}
+  .client-report .media-viewer{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;margin:0;padding:0}
+  .client-report .viewer-toolbar{padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:6px;align-items:stretch}
+  .client-report .viewer-title{flex-basis:100%;min-width:0;font-size:13px}
+  .client-report .viewer-btn{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:8px;white-space:normal}
+  .client-report .viewer-btn[hidden]{display:none}
+  .client-report .viewer-stage{overscroll-behavior:contain}
+  .client-report .viewer-stage:not(.native-size) img,.client-report .viewer-stage video{max-width:100%;max-height:100%}
+}
+@media(min-width:600px) and (max-width:960px){.client-report .card{padding:18px!important}}
